@@ -71,11 +71,15 @@ for i in range(num_of_elements):
 ```
 ### Recursive
 ```python3
-def dfs(source, target):
-    if source not in seen:
-        seen.add(source)
-        if source == target: return True
-        return any(dfs(nei, target) for nei in neighbors)
+def dfs(graph, node):
+    visited[node] = True
+    for nei in graph[node]:
+        if !visited[node]:
+            dfs(graph, nei)
+            edge_to[nei] = node
+edge_to = [None] * size
+visited = [False] * size
+dfs(graph, first_node)
 ```
 
 ## Backtracking
