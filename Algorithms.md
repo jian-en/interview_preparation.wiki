@@ -74,7 +74,7 @@ for i in range(num_of_elements):
 def dfs(graph, node):
     visited[node] = True
     for nei in graph[node]:
-        if !visited[node]:
+        if not visited[node]:
             dfs(graph, nei)
             edge_to[nei] = node
 edge_to = [None] * size
