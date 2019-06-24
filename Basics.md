@@ -29,7 +29,7 @@
 ### Set
 * A | B (A.union(B)), A |= B (A.update(B))
 * & -> intersection, intersection_update
-* - -> difference, difference_update
+* \- -> difference, difference_update
 * ^ -> symmetric_difference, symmetric_difference_update
 * <= -> issubset
 * \>= -> issuperset
