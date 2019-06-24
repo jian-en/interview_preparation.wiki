@@ -140,19 +140,22 @@ class UF:
     ...
 ```
 ## Graph
-### Adjacency Matrix
-```python3
-adj_matrix = [[0] * size for _ in range(size)]
-```
 ### Adjacency List
+1. Space Complexity: O(E + V)
 ```python3
 from collections import defaultdict
-graph = defaultdict(list)
+graph = defaultdict(list) # set
 if connected(i, j):
     # Symmetric
     graph[i].append(j)
     graph[j].append(i)
 ```
+### Adjacency Matrix
+```python3
+adj_matrix = [[0] * size for _ in range(size)]
+```
+* Cons: sparse matrix?!, seldom used
+
 
 ## Deque
 
