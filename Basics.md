@@ -1,0 +1,59 @@
+## Swap
+* a, b = b, a
+
+## Char
+* 26 letters, chr <=> ord
+* '1'.isdigit(), 'a'.isalpha()
+
+## String
+* split(sep='.', max_split)
+
+## Iterables
+* zip(\*iterable) can zip multiple iterables
+* itertools.zip_longest([1, 2], [1, 2, 3])
+* all, any
+### List
+* "".join(list(reversed("fujian")))
+* list.reverse()  # in-place reverse
+* list[i:j] = list[i:j][::-1]
+* \[\[0 for x in range(columns)] for y in range(rows)]
+* Copy a list: list(orig), ls[:]
+* IF-ELSE + list expressions
+```python3
+[a if cond else b for i in iterable]
+```
+### Tuple
+* Concat: (1,2) + (1,)
+* Transform from list to tuple: map(tuple, ls)
+
+### Set
+* A | B (A.union(B)), A |= B (A.update(B))
+* & -> intersection, intersection_update
+* - -> difference, difference_update
+* ^ -> symmetric_difference, symmetric_difference_update
+* <= -> issubset
+* \>= -> issuperset
+
+## Math
+* 5 / 2 == 2.5, 5//2 == 2
+* +/- math.inf
+* math.log10, math.log(base e), math.log2
+## Matrix
+* Transpose a matrix
+```python3
+M = [[1,2,3],[4,5,6],[7,8,9]]
+print(list(zip(*M))) # [(1, 4, 7), (2, 5, 8), (3, 6, 9)]
+```
+* Matrix traverse
+```python3
+directions = [(0, 1), (1, 0), (0, -1), (-1, 0)] # right - down - left - up
+```
+## Functions
+* yield, yield from
+* functools.reduce(lambda a,b : a if a > b else b,list)  <=> max(list)
+
+## OOP
+1. \_\_slots\_\_ VS \_\_dict\_\_, slots is used to reduce the memory consumption, HOWEVER, since python3.3, it is not impressive
+
+## Other
+* encode info in the existing data structure: board[y][x] ^= 256 for letters
