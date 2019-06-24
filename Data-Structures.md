@@ -140,7 +140,11 @@ class UF:
     ...
 ```
 ## Graph
-### Adjacent Matrix
+### Adjacency Matrix
+```python3
+adj_matrix = [[0] * size for _ in range(size)]
+```
+### Adjacency List
 ```python3
 from collections import defaultdict
 graph = defaultdict(list)
