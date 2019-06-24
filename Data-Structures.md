@@ -30,7 +30,7 @@ while not q.empty():
 #   (3, 'sleep')
 ```
 ## Trie
-![trie](trie.png)
+![trie](https://github.com/jian-en/interview_preparation/blob/master/trie.png)
 
 ```python3
 class Node:
@@ -180,4 +180,4 @@ while i < len(sequence):
   - Arithmetic: +, -, &(min), |(max)
 
 ## Segment Tree
-![segmentTree](segtree.png)
+![segmentTree](https://github.com/jian-en/interview_preparation/blob/master/segtree.png)
