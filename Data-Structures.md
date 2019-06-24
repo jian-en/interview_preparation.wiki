@@ -1,0 +1,183 @@
+# Data structure
+## Namedtuple:
+* Person = collections.namedtuple('Person', 'name age gender')
+## Heap:
+* heapq, API:
+   - heapq.heappush(ls, item)
+   - heapq.heappop(ls)
+   - heapq.heapreplace(ls, item) => pop + push
+   - heapq.heapify(ls)
+   - heapq.nlargest(n, ls), heapq.nsmallest(n, ls)
+   - heapq.merge(\*data)
+* PriorityQueue
+```python3
+from queue import PriorityQueue
+
+q = PriorityQueue()
+
+q.put((2, 'code'))
+q.put((1, 'eat'))
+q.put((3, 'sleep'))
+print(q.qsize())
+while not q.empty():
+    next_item = q.get()
+    print(next_item)
+
+# Result:
+#   3
+#   (1, 'eat')
+#   (2, 'code')
+#   (3, 'sleep')
+```
+## Trie
+![trie](trie.png)
+
+```python3
+class Node:
+
+    def __init__(self):
+        self.letters = dict()
+        self.is_word = False # store other useful info here, eg: word = ""
+
+class Trie:
+
+    def __init__(self):
+        self.root = Node()
+
+    def insert_word(self, word):
+        node = self.root
+        for c in word:
+            if c not in node.letters:
+                node.letters[c] = Node()
+            node = node.letters[c]
+        node.is_word = True
+
+    def search_word(self, word):
+        node = self.root
+        for c in word:
+            if c not in node.letters:
+                return False
+            node = node.letters[c]
+        return node.is_word
+
+    def _delete(self, node, word, index):
+        if node.is_word and node.letters:
+            node.is_word = False
+            return node
+        elif node.is_word and not node.letters:
+            return None
+        else:
+            val = self._delete(node.letters[word[index]], word, index + 1)
+            if val is None:
+                del node.letters[word[index]]
+                if not node.letters:
+                    return None
+            return node
+
+    def delete_word(self, word):
+        if self.search_word(word):
+            self._delete(self.root, word, 0)
+```
+
+## Union Find
+### Quick Find
+```python3
+class UF:
+    def __init__(self, N):
+        self.nodes = list(range(N))
+    def root(self, i):  # find
+        return self.nodes[i]
+    def connected(self, i, j):
+        return self.root(i) == self.root(j)
+    def union(self, i, j): # union too expensive, trees are flat but expensive to keep
+        iid = self.nodes[i]
+        jid = self.nodes[j]
+        for index in range(N):
+            if self.nodes[index] == jid:
+                self.nodes[index] = iid
+```
+## Quick Union
+```python3
+class UF:
+    ...
+    def root(self, i): # find: if tree is tall, too expensive
+        while self.nodes[i] != i:
+            i = self.nodes[i]
+        return i 
+    ...  
+    def union(self, i, j): # trees get tall
+        iid = self.root(i)
+        jid = self.root(j)
+        self.nodes[iid] = jid
+```
+## Imp: Weighted Quick Union
+```python3
+class UF:
+    def __init__(self, N):
+        ...
+        self.size = [1] * N
+    def root(self, i): pass # as above
+    def connected(self, i, j): pass
+    def union(self, i, j): # depth of any node is at most lgN
+        iid = self.root(i)
+        jid = self.root(j)
+        if self.size[iid] > self.size[jid]:
+            self.nodes[jid] = iid
+            self.size[iid] += self.size[jid]
+        else:
+            self.nodes[iid] = jid
+            self.size[jid] += self.size[iid]
+```
+## Imp: Path compression
+```python3
+class UF:
+    ...
+    def root(self, i):
+        while self.nodes[i] != i:
+            self.nodes[i] = self.nodes[self.nodes[i]] # half the root
+            i = self.nodes[i]
+        return i
+    ...
+```
+## Graph
+### Adjacent Matrix
+```python3
+from collections import defaultdict
+graph = defaultdict(list)
+if connected(i, j):
+    # Symmetric
+    graph[i].append(j)
+    graph[j].append(i)
+```
+
+## Deque
+
+## Stack
+* Two stacks technique (the other stack records more information, eg: minStack, maxStack)
+### Monotone Stack
+* Complexity: O(n), only stack-in and stack-out at most once
+```python3
+# existing sequence
+stack = []
+# Add index rather than the value
+while i < len(sequence):
+    while stack and v > sequence[stack[-1]]: # Non-increasing stack
+    # while stack and v < sequence[stack[-1]]: # Non-decreasing stack
+        j = stack.pop()
+        process_logic(j)
+    else:
+        stack.append(i)
+        i += 1
+```
+
+## Counter
+* Init: list, string, dict, params
+* API:
+  - update: Like dict.update() but add counts instead of replacing them.
+  - elements: Iterator over elements repeating each as many times as its count.
+  - most_common: List the n most common elements and their counts from the most common to the least.  If n is None, then list all element counts.
+  - Like dict: can access the value with c\[key\]
+  - Arithmetic: +, -, &(min), |(max)
+
+## Segment Tree
+![segmentTree](segtree.png)
