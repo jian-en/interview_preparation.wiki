@@ -53,7 +53,7 @@ start, end = 0, 0 + Hashmap | find substring that satisfies some restrictions
 ### Toposort
 
 ## Breadth First Search
-- Shortest path, 
+- Shortest path, Six-degree
 ```python3
 from collections import deque
 def bfs(graph, source):
