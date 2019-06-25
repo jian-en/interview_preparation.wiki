@@ -53,6 +53,27 @@ start, end = 0, 0 + Hashmap | find substring that satisfies some restrictions
 ### Toposort
 
 ## Breadth First Search
+- Shortest path, 
+```python3
+from collections import deque
+def bfs(graph, source):
+    visited = [False] * size
+    edge_to = [None] * size
+    distance_to = [None] * size
+    queue = deque([source])
+    visited[source] = True
+    edge_to[source] = source
+    distance_to[source] = 0
+    while queue:
+        ele = queue.popleft()
+        for nei in graph[ele]:
+            if not visited[nei]:
+                queue.append(nei)
+                visited[nei] = True
+                edge_to[nei] = ele
+                distance_to[nei] = distance_to[ele] + 1
+
+```
 ## Depth First Search
 ### Iterative - stack
 ```python3
