@@ -75,6 +75,9 @@ def bfs(graph, source):
 
 ```
 ## Depth First Search
+* Connected Component Problem
+  - Mark vertices as visited
+  - Recursively visite all unmarked adjacent vertices
 ### Iterative - stack
 ```python3
 seen = [False] * num_of_elements
