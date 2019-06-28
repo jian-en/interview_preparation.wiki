@@ -146,9 +146,12 @@ class UF:
 from collections import defaultdict
 graph = defaultdict(list) # set
 if connected(i, j):
-    # Symmetric
+    # undirected -> symmetric
     graph[i].append(j)
     graph[j].append(i)
+
+if path(i, j):
+    graph[i].append(j)
 ```
 ### Adjacency Matrix
 ```python3
