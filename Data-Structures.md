@@ -1,6 +1,18 @@
 # Data structure
 ## Namedtuple:
 * Person = collections.namedtuple('Person', 'name age gender')
+
+## Tree
+```python3
+class Node:
+    def __init__(self, val):
+        self.val = val
+        self.left = self.right = None
+```
+
+## Segment Tree
+![segmentTree](https://github.com/jian-en/interview_preparation/blob/master/segtree.png)
+
 ## Heap:
 * heapq, API:
    - heapq.heappush(ls, item)
@@ -139,6 +151,8 @@ class UF:
         return i
     ...
 ```
+
+
 ## Graph
 ### Adjacency List
 1. Space Complexity: O(E + V)
@@ -158,7 +172,6 @@ if path(i, j):
 adj_matrix = [[0] * size for _ in range(size)]
 ```
 * Cons: sparse matrix?!, seldom used
-
 
 ## Deque
 
@@ -188,6 +201,3 @@ while i < len(sequence):
   - most_common: List the n most common elements and their counts from the most common to the least.  If n is None, then list all element counts.
   - Like dict: can access the value with c\[key\]
   - Arithmetic: +, -, &(min), |(max)
-
-## Segment Tree
-![segmentTree](https://github.com/jian-en/interview_preparation/blob/master/segtree.png)
