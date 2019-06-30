@@ -46,6 +46,18 @@ def longest_common_prefix(a, b):
 ## Same direction
 start, end = 0, 0 + Hashmap | find substring that satisfies some restrictions
 
+## Slow and fast pointers
+```python3
+def findMiddle(head):
+    fast_ptr = slow_ptr = head
+        
+    while fast_ptr and fast_ptr.next: 
+       prev_ptr = slow_ptr
+       slow_ptr = slow_ptr.next
+       fast_ptr = fast_ptr.next.next
+       return slow_ptr
+```
+
 
 ## Sorting
 ### QuickSort
