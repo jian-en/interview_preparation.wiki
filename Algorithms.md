@@ -90,6 +90,7 @@ def bfs(graph, source):
 * Connected Component Problem
   - Mark vertices as visited
   - Recursively visite all unmarked adjacent vertices
+* Add cache
 ### Iterative - stack
 ```python3
 seen = [False] * num_of_elements
