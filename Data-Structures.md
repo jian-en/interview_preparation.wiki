@@ -94,6 +94,7 @@ def post_order(root):
 ```
 * Morris Traversal
 
+![Morris](https://github.com/jian-en/interview_preparation/blob/master/morris.jpg)
 
 ```python3
 def morris_traversal(root):
@@ -113,11 +114,8 @@ def morris_traversal(root):
                 pre.right = None
                 process(cur)
             cur = cur.left
-          
-
-
-
 ```
+![Complexity](https://github.com/jian-en/interview_preparation/blob/master/morris-complexity.jpg)
 
 ## Segment Tree
 ![segmentTree](https://github.com/jian-en/interview_preparation/blob/master/segtree.png)
