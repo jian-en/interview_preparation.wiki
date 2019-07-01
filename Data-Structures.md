@@ -9,6 +9,89 @@ class Node:
         self.val = val
         self.left = self.right = None
 ```
+* Tree Traversals
+  - Pre-order: top-bottom
+  - In-order: BST(ascending order)
+  - Post-order: bottom-top
+  - Level-order: bfs
+* Recursive
+```python3
+def pre_order(node):
+    if node is None: return
+    **process(node.val)**
+    pre_order(node.left)
+    pre_order(node.right)
+
+def in_order(node):
+    if node is None: return
+    in_order(node.left)
+    **process(node)**
+    in_order(node.right)
+
+def post_order(node):
+    if node is None: return
+    post_order(node.left)
+    post_order(node.right)
+    **process(node)**
+```
+* Iterative
+```python3
+def pre_order(root):
+    stack = [root]
+    while stack:
+        node = stack.pop()
+        **process(node)**
+        if node.right:
+            stack.append(node.right)
+        if node.left:
+            stack.append(node.left)
+
+def in_order(root):
+    stack = []
+    node = root
+    while stack or node:
+        while node:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        **process(node)**
+        node = node.right
+
+#Two Stack
+def post_order(root):
+    stack = [root]
+    stack_second = []
+    while stack:
+        node = stack.pop()
+        stack_second.append(node)
+        if node.left:
+            stack.append(node.left)
+        if node.right:
+            stack.append(node.right)
+
+    while stack_second:
+        node = stack_second.pop()
+        **process(node)**
+
+#One Stack
+def post_order(root):
+    stack = []
+    node = root
+    while stack or node:
+        if node:
+            stack.append(node)
+            node = node.left
+        else:
+            tmp = stack[-1].right
+            if tmp:
+                node = tmp
+            else:
+                tmp = stack.pop()
+                process(tmp)
+                while stack and tmp is stack[-1].right:
+                    tmp = stack.pop()
+                    process(tmp)  
+```
 
 ## Segment Tree
 ![segmentTree](https://github.com/jian-en/interview_preparation/blob/master/segtree.png)
