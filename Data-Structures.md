@@ -92,6 +92,32 @@ def post_order(root):
                     tmp = stack.pop()
                     process(tmp)  
 ```
+* Morris Traversal
+
+
+```python3
+def morris_traversal(root):
+    cur = root
+    while cur:
+        if cur.left is None:
+            process(cur)
+            cur = cur.right
+        else:
+            #Find the inorder predecessor of current
+            pre = cur.left
+            while pre.right is not None and pre.right != cur:
+                pre = pre.right
+            if pre.right is None:
+                pre.right = cur
+            else:
+                pre.right = None
+                process(cur)
+            cur = cur.left
+          
+
+
+
+```
 
 ## Segment Tree
 ![segmentTree](https://github.com/jian-en/interview_preparation/blob/master/segtree.png)
