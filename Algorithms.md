@@ -62,7 +62,24 @@ def findMiddle(head):
 ## Sorting
 ### QuickSort
 
-### Toposort
+### Topological sort
+#### DFS
+```python3
+stack = []
+
+visited = [False] * size
+def dfs(node, graph):
+    visited[node] = True
+    for nei in graph[node]:
+        if not visited[nei]:
+            dfs(nei, graph)
+    stack.append(node)
+for node in range(size):
+    if not visited[node]:
+        dfs(node, graph)
+res = stack[::-1]
+
+```
 
 ## Breadth First Search
 - Shortest path, Six-degree
@@ -91,6 +108,7 @@ def bfs(graph, source):
   - Mark vertices as visited
   - Recursively visite all unmarked adjacent vertices
 * Add cache
+* Detect a cycle on DAG: unvisited, visited, finished
 ### Iterative - stack
 ```python3
 seen = [False] * num_of_elements
