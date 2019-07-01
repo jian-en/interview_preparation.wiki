@@ -78,8 +78,10 @@ for node in range(size):
     if not visited[node]:
         dfs(node, graph)
 res = stack[::-1]
-
 ```
+### BFS
+loop from those with in-degree 0
+Cycle-detection: if the topo sequence num is not equal to the total, there is a cycle
 
 ## Breadth First Search
 - Shortest path, Six-degree
