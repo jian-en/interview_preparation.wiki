@@ -55,5 +55,8 @@ directions = [(0, 1), (1, 0), (0, -1), (-1, 0)] # right - down - left - up
 ## OOP
 1. \_\_slots\_\_ VS \_\_dict\_\_, slots is used to reduce the memory consumption, HOWEVER, since python3.3, it is not impressive
 
+## Recursion
+* Tail recursion: no need to keep the stack info for recursion is the last thing to do. **However**, python does not support tail-recursion optimization.
+
 ## Other
 * encode info in the existing data structure: board[y][x] ^= 256 for letters
