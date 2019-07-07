@@ -122,11 +122,11 @@ def morris_traversal(root):
 
 ## Heap:
 * heapq, API:
-   - heapq.heapify(ls) -> O(n)
-   - heapq.heappush(ls, item) -> O(logn)
+   - heapq.heapify(ls) -> O(N)
+   - heapq.heappush(ls, item) -> O(logN)
    - heapq.heappop(ls) -> O(logn)
-   - heapq.heapreplace(ls, item) => pop + push
-   - heapq.nlargest(n, ls), heapq.nsmallest(n, ls)
+   - heapq.heapreplace(ls, item) => pop + push -> O(logN)
+   - heapq.nlargest(n, ls), heapq.nsmallest(n, ls) -> O(N * logn)
    - heapq.merge(\*data)
 * PriorityQueue
 ```python3
