@@ -7,6 +7,9 @@
 
 ## String
 * split(sep='.', max_split)
+* Leading 0s: 
+  - "{:010d}".format(1) -> "{:010d}".format(99999)
+  - str.zfill(width) -> pads string on the left with zeros to fill width
 
 ## Iterables
 * zip(\*iterable) can zip multiple iterables
