@@ -19,6 +19,7 @@
 * \[\[0 for x in range(columns)] for y in range(rows)]
 * Copy a list: list(orig), ls[:]
 * IF-ELSE + list expressions
+* **Costly:** del list[0], list.insert(0, item), list.pop(0), v in list
 ```python3
 [a if cond else b for i in iterable]
 ```
