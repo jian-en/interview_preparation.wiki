@@ -15,6 +15,7 @@
 * zip(\*iterable) can zip multiple iterables
 * itertools.zip_longest([1, 2], [1, 2, 3])
 * all, any
+* import random; random.shuffle(a) # in-place
 ### List
 * "".join(list(reversed("fujian")))
 * list.reverse()  # in-place reverse
