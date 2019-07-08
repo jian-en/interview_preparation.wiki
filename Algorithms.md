@@ -61,6 +61,84 @@ def findMiddle(head):
 
 ## Sorting
 ### QuickSort
+1. Basic
+```python3
+import random
+
+def partition(ls, lo, hi):
+    pivot = ls[lo]
+    i, j = lo + 1, hi
+    while True:
+        while i < hi and ls[i] < pivot:
+            i += 1
+        while j > lo and ls[j] > pivot:
+            j -= 1
+        if i >= j: break
+        ls[i], ls[j] = ls[j], ls[i]
+        i += 1
+        j -= 1
+    ls[lo], ls[j] = ls[j], ls[lo]
+    return j
+
+def _quick_sort(ls, lo, hi):
+    if lo >= hi:
+        return
+    else:
+        k = partition(ls, lo, hi)
+        _quick_sort(ls, lo, k - 1)
+        _quick_sort(ls, k+1, hi)
+
+def quick_sort(ls):
+    random.shuffle(ls)
+    _quick_sort(ls, 0, len(ls) - 1)
+```
+2. Complexity: balanced <> unbalanced
+   - Best case: NlgN
+   - Worst case(already sorted, why shuffle): 1/2 N^2
+   - Average case: 2N lnN ~ (probability) 1.39 NlgN
+
+3. Improvements:
+   - Cutoff to Insertion Sort: M = 5 ~ 15 to avoid "recursion" overhead
+   - Sample median (median of three) as the pivot
+   - So many duplicates: 3-way quick sort, entropy optimal
+      - stop on equal: NlgN
+      - not stop on equal: 1/2 N^2
+```python3
+def three_way_quick(ls, lo, hi):
+    if hi <= lo: return
+    pivot = ls[lo]
+    lt, i, gt = lo, lo + 1, hi
+    while i <= gt:
+        if ls[i] < pivot:
+            
+            ls[lt], ls[i] = ls[i], ls[lt]
+            i += 1
+            lt += 1
+        elif ls[i] > pivot:
+            ls[i], ls[gt] = ls[gt], ls[i]
+            gt -= 1
+        else:
+            i += 1
+     three_way_quick(ls, lo, lt - 1)
+     three_way_quick(ls, gt + 1, hi)
+```
+
+4. Application: quick-select
+```python3
+import random
+def select(a, k):
+    random.shuffle(a)
+    lo, hi = 0, len(a) - 1
+    while hi > lo:
+        j = partition(a, lo, hi)
+        if j == k:
+            return a[k]
+        elif j > k:
+            hi = j - 1
+        else: # j < k
+            lo = j + 1
+    return a[k]
+```
 
 ### Topological sort
 #### DFS
