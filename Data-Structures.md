@@ -318,6 +318,21 @@ class Edge:
 
     def other(self, vertice):
         return self.v if vertice == self.w else self.w
+
+class Graph:
+    def __init__(self, edges):
+        self.graph = defaultdict(set)
+        for edge in edges:
+            v = edge.either()
+            w = edge.other(v)
+            self.graph[v].add(edge)
+            self.graph[w].add(edge)
+
+    def V(self):
+        return len(self.graph)
+
+    def adj(self, vertice):
+        return self.graph[vertice]
 ```
 
 ## Deque
