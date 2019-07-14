@@ -229,6 +229,12 @@ Greedy choice property:
 * Counter example:
 ![greedyalg](https://github.com/jian-en/interview_preparation/blob/master/greedyalg.png)
 
+### Minimum Spanning Tree
+#### Properties
+* MST has V - 1 edges
+* The min edge across the ""cut"" is in the MST
+
+
 
 ## Dynamic Programming
 * Define the transition formula
