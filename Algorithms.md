@@ -233,6 +233,7 @@ Greedy choice property:
 #### Properties
 * MST has V - 1 edges
 * The min edge across the ""cut"" is in the MST
+
 #### Kruskal
 * Use both UF and PQ
 * E * logE
@@ -251,6 +252,38 @@ def kruskal(data, N):
         if not uf.connected(v, w):
             uf.union(v, w)
             res.append(edge)
+    return res
+```
+#### Prim
+* Slowly grow a vertice
+* Priority Queue + marked
+##### Lazy
+* E * logE
+```python3
+def visit(graph, heap, marked, i):
+    marked[i] = True
+    for edge in graph.adj(i):
+        j = edge.other(i)
+        if not marked[j]:
+            heapq.heappush(heap, edge)
+
+
+def lazy_prim(data):
+    edges = [Edge(*edge) for edge in data]
+    graph = Graph(edges)
+
+    heap = []
+    res = []
+    marked = [False] * graph.V()
+    visit(graph, heap, marked, 0)
+    while heap and len(res) < graph.V() - 1:
+        edge = heapq.heappop(heap)
+        v = edge.either()
+        w = edge.other(v)
+        if marked[v] and marked[w]: continue
+        if not marked[v]: visit(graph, heap, marked, v)
+        if not marked[w]: visit(graph, heap, marked, w)
+        res.append(edge)
     return res
 ```
 
