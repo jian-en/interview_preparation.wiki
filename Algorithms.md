@@ -236,7 +236,7 @@ Greedy choice property:
 ![](https://github.com/jian-en/interview_preparation/blob/master/MST.png)
 #### Kruskal
 * Use both UF and PQ
-* E * logE
+* Time: E * logE, Space: E
 ![](https://github.com/jian-en/interview_preparation/blob/master/Kruskal.png)
 ```python3
 def kruskal(data, N):
@@ -259,7 +259,7 @@ def kruskal(data, N):
 * Slowly grow a vertice
 * Priority Queue + marked
 ##### Lazy
-* E * logE
+* Time: E * logE, Space: E
 ![](https://github.com/jian-en/interview_preparation/blob/master/LazyPrim.png)
 ```python3
 def visit(graph, heap, marked, i):
@@ -288,6 +288,7 @@ def lazy_prim(data):
         res.append(edge)
     return res
 ```
+##### Eager
 
 
 
