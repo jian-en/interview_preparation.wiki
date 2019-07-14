@@ -6,6 +6,8 @@
 * '1'.isdigit(), 'a'.isalpha()
 
 ## String
+* replace(old, new): return a copy
+* index(c): raise ValueError if not found <=> find(c): return -1 if not found
 * split(sep='.', max_split)
 * Leading 0s: 
   - "{:010d}".format(1) -> "{:010d}".format(99999)
