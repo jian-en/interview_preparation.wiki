@@ -31,6 +31,11 @@
 * Concat: (1,2) + (1,)
 * Transform from list to tuple: map(tuple, ls)
 
+### Dict
+* items(), keys(), values()
+* get(k, default), setdefault(k, default)
+* clear(), pop(k, default), popitem(), update
+
 ### Set
 * A | B (A.union(B)), A |= B (A.update(B))
 * & -> intersection, intersection_update
