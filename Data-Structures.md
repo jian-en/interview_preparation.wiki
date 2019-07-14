@@ -280,6 +280,46 @@ adj_matrix = [[0] * size for _ in range(size)]
 ```
 * Cons: sparse matrix?!, seldom used
 
+### Weighted undirected graph
+```python3
+edges = [(v, w, weight)]
+graph = defaultdict(list) # graph = defaultdict(dict)
+for v, w, weight in edges:
+    graph[v].append((w, weight)) # graph[v][w] = weight
+    graph[w].append((v, weight)) # graph[w][v] = weight
+```
+```python3
+class Edge:
+    def __init__(self, v, w, weight):
+        self.v = v
+        self.w = w
+        self.weight = weight
+
+    def __lt__(self, edge):
+        return self.weight < edge.weight
+
+    def __gt__(self, edge):
+        return self.weight > edge.weight
+
+    def __lte__(self, edge):
+        return self.weight <= edge.weight
+
+    def __gte__(self, edge):
+        return self.weight >= edge.weight
+
+    def __str__(self):
+        return "{} -> {}".format(self.v, self.w)
+
+    def __repr__(self):
+        return str(self)
+
+    def either(self):
+        return self.v
+
+    def other(self, vertice):
+        return self.v if vertice == self.w else self.w
+```
+
 ## Deque
 
 ## Stack
