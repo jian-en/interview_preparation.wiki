@@ -233,6 +233,26 @@ Greedy choice property:
 #### Properties
 * MST has V - 1 edges
 * The min edge across the ""cut"" is in the MST
+#### Kruskal
+* Use both UF and PQ
+* E * logE
+```python3
+def kruskal(data, N):
+    heap = []
+    res = []
+    # E*logE
+    for edge in data:
+        heapq.heappush(heap, Edge(*edge))
+    uf = UF(N)
+    while len(heap) > 0 and len(res) < N - 1: # Properties
+        edge = heapq.heappop(heap)
+        v = edge.either()
+        w = edge.other(v)
+        if not uf.connected(v, w):
+            uf.union(v, w)
+            res.append(edge)
+    return res
+```
 
 
 
