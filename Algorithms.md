@@ -233,10 +233,11 @@ Greedy choice property:
 #### Properties
 * MST has V - 1 edges
 * The min edge across the ""cut"" is in the MST
-
+![](https://github.com/jian-en/interview_preparation/blob/master/MST.png)
 #### Kruskal
 * Use both UF and PQ
 * E * logE
+![](https://github.com/jian-en/interview_preparation/blob/master/Kruskal.png)
 ```python3
 def kruskal(data, N):
     heap = []
@@ -259,6 +260,7 @@ def kruskal(data, N):
 * Priority Queue + marked
 ##### Lazy
 * E * logE
+![](https://github.com/jian-en/interview_preparation/blob/master/LazyPrim.png)
 ```python3
 def visit(graph, heap, marked, i):
     marked[i] = True
