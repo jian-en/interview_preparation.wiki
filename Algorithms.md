@@ -159,7 +159,14 @@ res = stack[::-1]
 ```
 ### BFS
 loop from those with in-degree 0
-Cycle-detection: if the topo sequence num is not equal to the total, there is a cycle
+* deque
+* defaultdict
+
+Cycle-detection: 
+
+A digraph has a topological order **iff** no directed cycle.
+
+if the topo sequence num is not equal to the total, there is a cycle
 
 ## Breadth First Search
 - Shortest path, Six-degree
