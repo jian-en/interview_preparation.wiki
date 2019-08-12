@@ -13,7 +13,7 @@ class Node:
   - Pre-order: top-bottom
   - In-order: BST(ascending order)
   - Post-order: bottom-top
-  - Level-order: bfs
+  - Level-order: bfs (two queue/deque)
 * Recursive
 ```python3
 def pre_order(node):
