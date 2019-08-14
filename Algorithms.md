@@ -142,6 +142,8 @@ def select(a, k):
 
 ### Topological sort
 #### DFS
+
+Reverse post order
 ```python3
 stack = []
 
