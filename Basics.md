@@ -16,6 +16,7 @@
 ## Iterables
 * zip(\*iterable) can zip multiple iterables
 * itertools.zip_longest([1, 2], [1, 2, 3])
+* itertools.chain(*[[1,2,3],[4,5]]) # => [1,2,3,4,5]
 * all, any
 * sum([True, False]) == 1
 * import random; random.shuffle(a) # in-place
