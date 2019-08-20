@@ -117,6 +117,18 @@ def morris_traversal(root):
 ```
 ![Complexity](https://github.com/jian-en/interview_preparation/blob/master/morris-complexity.jpg)
 
+## Binary Search Tree
+
+* Search for a node
+* Update a node (insert a node)
+* Iterate the tree (inorder traversal)
+* Max / Min
+* Floor / Ceiling
+* Size / Rank
+* DeleteMin -> Hibbard Delete
+
+
+
 ## Segment Tree
 ![segmentTree](https://github.com/jian-en/interview_preparation/blob/master/segtree.png)
 
