@@ -52,6 +52,7 @@
 * 5 / 2 == 2.5, 5//2 == 2
 * +/- math.inf
 * math.log10, math.log(base e), math.log2
+* Prime factor: <= math.sqrt(num)
 ## Matrix
 * Transpose a matrix
 ```python3
