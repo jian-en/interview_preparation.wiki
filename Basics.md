@@ -12,6 +12,9 @@
 * Leading 0s: 
   - "{:010d}".format(1) -> "{:010d}".format(99999)
   - str.zfill(width) -> pads string on the left with zeros to fill width
+* partition:
+  - "jian.fu".partition('.') -> ('jian', '.', 'fu')
+  - "jianfu".partition('.') -> ('jianfu', '', '')
 
 ## Iterables
 * zip(\*iterable) can zip multiple iterables
