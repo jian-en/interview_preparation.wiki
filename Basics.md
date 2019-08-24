@@ -19,10 +19,11 @@
 ## Iterables
 * zip(\*iterable) can zip multiple iterables
 * itertools.zip_longest([1, 2], [1, 2, 3])
-* itertools.chain(*[[1,2,3],[4,5]]) # => [1,2,3,4,5]
+* itertools.chain(*\[[1,2,3],[4,5]]) # => [1,2,3,4,5]
 * all, any
 * sum([True, False]) == 1
 * import random; random.shuffle(a) # in-place
+* a, *b = [1, 2, 3, 4, 5] -> a = 1, b = [2,3,4,5]
 ### List
 * "".join(list(reversed("fujian")))
 * list.reverse()  # in-place reverse
