@@ -57,6 +57,10 @@ def findMiddle(head):
        fast_ptr = fast_ptr.next.next
        return slow_ptr
 ```
+Linked list to detect the entry to a cycle
+L1 + L2 + L3 + L2 = 2 * (L1 + L2)
+L3 = L1
+- Revert fast pointer to the start
 
 
 ## Sorting
