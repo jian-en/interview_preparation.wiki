@@ -2,6 +2,7 @@
 * num &(num-1) == 0  <=> num is power of 2
 * num ^= 1 <=> flip between 0 and 1
 * 0, 1 -> 2, 3 | 00, 01 -> 10, 11 => use bits to encode more information
+* Use mask to represent states
 
 # Search
 * Linear search | randomly VS sorted
