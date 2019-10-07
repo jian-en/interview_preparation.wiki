@@ -73,7 +73,7 @@ def rabin_karp(pat, txt):
 class Node:
 
     def __init__(self):
-        self.letters = dict()
+        self.letters = dict() # only allocate an array with 26 if it is all small-letters
         self.is_word = False # store other useful info here, eg: word = ""
 
 class Trie:
