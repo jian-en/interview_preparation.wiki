@@ -121,5 +121,7 @@ class Trie:
 
 ![](https://oi-wiki.org/string/images/automaton1.png)
 
+# KMP
+
 
 
