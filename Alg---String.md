@@ -15,3 +15,53 @@ def search(pat, txt):
         if j == M: return i
     return N
 ```
+2. Rabin-Karp 字符串哈希
+```python3
+PRIME = 1e9 + 7
+BASE = 256
+
+
+class R:
+
+    def __init__(self):
+        self.hash = 0
+        self.true_str = ""
+
+    def append(self, c):
+        self.hash = (self.hash * BASE + ord(c)) % PRIME
+        self.true_str += c
+
+    def skip(self):
+        x = len(self.true_str)
+        c = self.true_str[0]
+        self.hash = ((self.hash % PRIME) -
+                     ord(c) * (BASE ** (x - 1) % PRIME)) % PRIME
+        self.true_str = self.true_str[1:]
+
+    def __eq__(self, obj):
+        if self.hash != obj.hash:
+            return False
+        if self.true_str == obj.true_str:
+            return True
+        return False
+
+
+def rabin_karp(pat, txt):
+    rp = R()
+    for c in pat:
+        rp.append(c)
+
+    rt = R()
+    for c in txt[:len(pat)]:
+        rt.append(c)
+
+    if rp == rt:
+        return True
+
+    for i in range(len(pat), len(txt)):
+        rt.skip()
+        rt.append(txt[i])
+        if rp == rt:
+            return True
+    return False
+```
