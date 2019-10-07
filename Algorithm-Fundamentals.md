@@ -62,3 +62,12 @@ Greedy choice property:
 * Combined with Priority Queue
 * Counter example:
 ![greedyalg](https://github.com/jian-en/interview_preparation/blob/master/greedyalg.png)
+
+# Prefix sum
+```python3
+A = [1, 2, 3, 2, 1, 2, 3]
+prefix_sum = [0]
+for i in range(len(A)):
+    prefix_sum.append(A[i] + prefix_sum[-1])
+# [i, j] -> prefix_sum[j+1] - prefix_sum[i]
+```
