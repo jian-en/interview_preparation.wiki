@@ -30,7 +30,7 @@ def sort(a, aux, lo, hi):
     merge(a, aux, lo, mid, hi)
 ```
 
-## Greedy
+# Greedy
 Greedy choice property: 
 * A global (overall) optimal solution can be reached by choosing the optimal choice at each step.
 * Optimal substructure: A problem has an optimal substructure if an optimal solution to the entire problem contains the optimal solutions to the sub-problems.
