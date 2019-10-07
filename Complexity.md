@@ -1,3 +1,4 @@
 
-# [Complexity](https://www.freecodecamp.org/news/time-is-complex-but-priceless-f0abd015063c/)
+# [Big O CheatSheet](https://www.bigocheatsheet.com/)
 * Draw the recursion tree
+* DP: Num of Subproblems * O(subproblem)
