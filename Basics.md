@@ -55,7 +55,7 @@
 
 ## Math
 * 5 / 2 == 2.5, 5//2 == 2
-* +/- math.inf
+* +/- math.inf, sys.maxsize
 * math.log10, math.log(base e), math.log2
 * Prime factor: <= math.sqrt(num)
 ## Matrix
