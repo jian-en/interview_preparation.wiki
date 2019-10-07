@@ -23,6 +23,7 @@
 * all, any
 * sum([True, False]) == 1
 * import random; random.shuffle(a) # in-place
+* random.randint(a, b) # [a, b]
 * a, *b = [1, 2, 3, 4, 5] -> a = 1, b = [2,3,4,5]
 ### List
 * "".join(list(reversed("fujian")))
