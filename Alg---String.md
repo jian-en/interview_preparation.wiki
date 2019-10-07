@@ -118,6 +118,7 @@ class Trie:
 
 # Deterministic Finite Automata
 "a"， "ab"， "aac" are valid strings
+
 ![](https://oi-wiki.org/string/images/automaton1.png)
 
 
