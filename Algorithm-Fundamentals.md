@@ -1,9 +1,10 @@
 # Divide and Conquer
 ## MergeSort
 ```python3
-def merge(a, lo, mid, hi):
+def merge(a, aux, lo, mid, hi):
     i, j = lo, mid + 1
-    aux = list(a)
+    for k in range(lo, hi+1):
+        aux[k] = a[k]
 
     for k in range(lo, hi+1):
         if i > mid:
@@ -18,16 +19,15 @@ def merge(a, lo, mid, hi):
         else:
             a[k] = aux[i]
             i += 1
-    a = aux
 
 
-def sort(a, lo, hi):
+def sort(a, aux, lo, hi):
     if hi <= lo:
         return
     mid = lo + (hi - lo) // 2
-    sort(a, lo, mid)
-    sort(a, mid+1, hi)
-    merge(a, lo, mid, hi)
+    sort(a, aux, lo, mid)
+    sort(a, aux, mid+1, hi)
+    merge(a, aux, lo, mid, hi)
 ```
 
 ## Greedy
