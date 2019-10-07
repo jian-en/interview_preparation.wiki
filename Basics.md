@@ -3,7 +3,7 @@
 
 ## Char
 * 26 letters, chr <=> ord
-* '1'.isdigit(), 'a'.isalpha()
+* '1'.isdigit(), 'aB'.isalpha(), islower, isupper
 
 ## String
 * replace(old, new): return a copy
@@ -15,7 +15,7 @@
 * partition:
   - "jian.fu".partition('.') -> ('jian', '.', 'fu')
   - "jianfu".partition('.') -> ('jianfu', '', '')
-
+* endswith, startswith
 ## Iterables
 * zip(\*iterable) can zip multiple iterables
 * itertools.zip_longest([1, 2], [1, 2, 3])
