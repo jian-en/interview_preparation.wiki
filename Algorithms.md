@@ -37,6 +37,32 @@ L1 + L2 + L3 + L2 = 2 * (L1 + L2)
 L3 = L1
 - Revert fast pointer to the start
 
+## Sliding window
+```
+string s, t;
+int left = 0, right = 0;
+string res = s;
+
+// Find a feasible solution
+while(right.s.size()) {
+    window.add(s[right]);
+    right++;
+    // If we found a feasible solution
+    // We should decrease the window size
+    while (window meets with the requirement) {
+        // Update the optimal ans
+        res = updated_res
+        window.remove(s[left])
+        left ++
+
+    }
+
+}
+
+
+
+```
+
 
 ## Sorting
 ### QuickSort
