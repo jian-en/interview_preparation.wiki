@@ -65,6 +65,12 @@ while(right.s.size()) {
 
 
 ## Sorting
+### InsertSort
+1. O(n2)
+2. Binary Insertion Sort
+* O(nlogn): comparisons
+* O(n2): swaps
+
 ### QuickSort
 1. Basic
 ```python3
