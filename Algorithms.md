@@ -63,11 +63,17 @@ while(right.s.size()) {
 
 ```
 
-
 ## Sorting
-### InsertSort
-1. O(n2)
-2. Binary Insertion Sort
+### Selection Sort
+0. Invariant: Entries the left of cur(including cur) fixed and in ascending order
+1. Invariant: No entry to right of cur is smaller than any to the left
+2. O(n2)
+
+### Insert Sort
+0. Invariant: Entries to the left of cur(including cur) are in ascending order
+1. Invariant: Entries to the right of the cur have not yet been seen
+2. O(n2)
+3. Binary Insertion Sort
 * O(nlogn): comparisons
 * O(n2): swaps
 
