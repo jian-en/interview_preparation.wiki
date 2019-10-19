@@ -30,7 +30,7 @@ def binary_search(nums, target):
 # Divide and Conquer
 ## MergeSort
 ```python3
-def merge(a, aux, lo, mid, hi):
+def merge(a, aux, lo, mid, hi): # O(n)
     i, j = lo, mid + 1
     for k in range(lo, hi+1):
         aux[k] = a[k]
@@ -50,7 +50,7 @@ def merge(a, aux, lo, mid, hi):
             i += 1
 
 
-def sort(a, aux, lo, hi):
+def sort(a, aux, lo, hi): # O(logn)
     if hi <= lo:
         return
     mid = lo + (hi - lo) // 2
