@@ -77,6 +77,15 @@ while(right.s.size()) {
 * O(nlogn): comparisons
 * O(n2): swaps
 
+### Shuffle
+1. Assign a uniformly-genereated num and sort
+```python3
+import random
+random.uniform(0, 1)
+```
+2. Knuth shuffle
+In iteration i, pick integer r between 0 and i uniformly at random, and swap a[i] and a[r]
+
 ### QuickSort
 1. Basic
 ```python3
