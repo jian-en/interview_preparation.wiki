@@ -1,3 +1,7 @@
+# Model of Computation
+1. RAM Model: Array, List, HashTable
+2. Pointer Model: LinkedList
+
 # Binary Search
 ```python3
 # Search
